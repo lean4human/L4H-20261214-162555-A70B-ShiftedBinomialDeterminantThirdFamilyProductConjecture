@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "4dec34aa2024d3b7b2aa232dc0d3b554c715fe9b74f04d4ac919149b8de5b4ed",
-      "source": {
-        "revision": "0317ffc040cc8f015b6b0ccd182d4517c3fd8724",
-        "path": "README.md",
-        "sha256": "c847c991310f90324a36de80d7f8167bf7459e8c16c18eba1fa8c46020d3b86a",
-        "authors": [
-          "Christoph Koutschan",
-          "Christian Krattenthaler",
-          "Michael J. Schlosser"
-        ],
-        "locator": "Section Seven, page twenty-two, the third identity of Conjecture Thirteen. The determinant is defined on page twenty and the binomial coefficient in Section One on page one.",
-        "prior_credit": "Koutschan, Krattenthaler and Schlosser proposed the full identity and proved several special cases in Theorem Twelve. The remark after the conjecture identifies the corresponding determinant relations.\n库特尚、克拉特恩塔勒与施洛瑟提出了整族恒等式，并在定理十二中证明了若干特例。猜想后的评注指出了相应的行列式关系。"
-      },
       "reading": {
         "en": {
           "statement": "Prove that for every nonnegative integer $x$ and every positive integer $n$ with $n\\ge x$,\n\n$$\nE_{2,x,2-x,2-3x}(n)=\n\\frac{\\mu_0(x)}{n}\\,\\Xi(x)\\,(-1)^{\\lfloor(x+1)/3\\rfloor}\n\\prod_{i=2}^{n}\n\\frac{2^{i-3}(4i)!}{9(3i-1)!\\left(\\frac{i-1}{3}\\right)_{i+1}}.\n$$\n\nHere $(a)_k=\\prod_{h=0}^{k-1}(a+h)$ for $k\\ge 0$. This is the rational form of the authors’ Gamma product, using $\\Gamma(r)=(r-1)!$ for positive integers $r$ and $\\Gamma(a)/\\Gamma(a+k)=1/(a)_k$ for positive $a$ and nonnegative integers $k$.",
@@ -37,7 +23,45 @@
           "title": "库特尚、克拉特恩塔勒与施洛瑟的第三个移位二项式行列式求值猜想",
           "value": "该猜想给出第七节第三族移位二项式行列式的统一乘积求值，把若干固定移位时已证的求值与关系推广到取遍所有非负整数的移位参数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "x=0、x=1 时 Ξ 是空积。n=1 时主乘积是空积，可取 x=0 或 x=1。n=x≥1 包含在范围内。i=2 时二的幂为二分之一，必须用整数指数。n=x=0 时原式的 μ₀(0)/n 是 2/0，排除该点使等式保持原文有定义的范围。",
+        "correspondence": {
+          "conclusion": "以四个位移 (2,x,2−x,2−3x) 求得的 n 阶 E 行列式等于 μ₀(x)/n、Ξ(x)、由 (x+1) 除以 3 的下取整确定的符号和自 i=2 起的有理因子的乘积。 https://arxiv.org/pdf/2401.08481v1#page=22",
+          "correspondence": "整数 Γ 参数通过 Γ(r)=(r−1)! 消去。每个 i≥2 时，a=(i−1)/3>0，且 (4i+2)/3=a+i+1，由 Γ(a)/Γ(a+i+1)=1/(a)_{i+1} 得到冻结乘积。所有因子均为有理数，且在所述尺寸上分母非零，故在有理数上断言等式与原式在实数中的等式等价。 https://arxiv.org/pdf/2401.08481v1#page=2 https://arxiv.org/pdf/2401.08481v1#page=22",
+          "definitions": "第 1 页 (1.2) 定义可带负上参数的广义二项式系数。第 2 页定义升阶乘。第 20 页定义 E 行列式，行列指标从零开始，两个下参数均为 3j+α。第 22 页给出 Ξ 和 μₘ，并在第三式取 m=0。 https://arxiv.org/pdf/2401.08481v1#page=1 https://arxiv.org/pdf/2401.08481v1#page=2 https://arxiv.org/pdf/2401.08481v1#page=20 https://arxiv.org/pdf/2401.08481v1#page=22",
+          "hypotheses": "任意非负整数 x 与任意正整数尺寸 n，且 x≤n。原文三式共用原句中的 x≥0 和 n≥x。冻结版明确第三式中因子 1/n 所要求的 n>0。 https://arxiv.org/pdf/2401.08481v1#page=22",
+          "reviewer": "site-review-b9JcdbimecwKAkcHDCX6vv6NKcOEWwrpcqEMmGk-qaQ",
+          "scope": "审核覆盖 (7.21) 的全部正尺寸和位移参数、定义、归功及定理 12 特例。原文将 (7.19)、(7.20)、(7.21) 并列列出，三个等式使用各自的位移与因子。同论文第 10 节 (10.12) 是 G 行列式的比例关系，原有永久题号覆盖该关系。 https://arxiv.org/pdf/2401.08481v1#page=22 https://arxiv.org/pdf/2401.08481v1#page=33",
+          "source_statement": "Christoph Koutschan、Christian Krattenthaler 和 Michael J. Schlosser，《Determinant evaluations inspired by Di Francesco’s determinant for twenty-vertex configurations》，arXiv:2401.08481v1，2024 年 1 月 16 日。第 7 节 Conjecture 13 的第三个等式 (7.21)，印刷页码与 PDF 页码均为 22。 https://arxiv.org/pdf/2401.08481v1#page=22"
+        },
+        "dependencies": "冻结 Target 导入 Mathlib。用 Matrix.of、Matrix.det 和 Fin n 表示有限矩阵，用 Finset.range 和 Finset.Icc 表示乘积，用 Nat.factorial、整数指数及自然数除法分别实现阶乘、有理数的整数次幂和下取整。Γ 递推及正参数条件用于源式与有理式的数学换算。",
+        "domains": "x 和 n 为自然数并满足 1≤n 及 x≤n。通用行列式的四个位移、广义二项式的上下参数均为整数。矩阵元素、升阶乘的底数及乘积值在有理数中计算。",
+        "evidence": {
+          "audit_sha256": "77e62ac73e83a356241c9094d5e1c119b52134f4a2986c409f9a6f2fedcc3ca9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "29dcbd254a15d13c265b07ff130901b5a8e006d9de3a875e6b42e790e0d7ff02"
+        },
+        "nonvacuity": "(x,n)=(0,1) 与 (1,1) 分别给出 2 与 1。(x,n)=(2,2) 的移位为 (2,2,0,−4)，行列式为 −45。用精确有理数逐点交叉核对了 1≤n≤8 内的 44 对合法参数。",
+        "preparer": "site-publication-0317ffc040cc8f015b6b0ccd182d4517c3fd8724",
+        "reviewer": "site-review-b9JcdbimecwKAkcHDCX6vv6NKcOEWwrpcqEMmGk-qaQ",
+        "source_sha256": "c847c991310f90324a36de80d7f8167bf7459e8c16c18eba1fa8c46020d3b86a",
+        "target_digest": "4dec34aa2024d3b7b2aa232dc0d3b554c715fe9b74f04d4ac919149b8de5b4ed"
+      },
+      "source": {
+        "authors": [
+          "Christoph Koutschan",
+          "Christian Krattenthaler",
+          "Michael J. Schlosser"
+        ],
+        "locator": "Section Seven, page twenty-two, the third identity of Conjecture Thirteen. The determinant is defined on page twenty and the binomial coefficient in Section One on page one.",
+        "path": "README.md",
+        "prior_credit": "Koutschan, Krattenthaler and Schlosser proposed the full identity and proved several special cases in Theorem Twelve. The remark after the conjecture identifies the corresponding determinant relations.\n库特尚、克拉特恩塔勒与施洛瑟提出了整族恒等式，并在定理十二中证明了若干特例。猜想后的评注指出了相应的行列式关系。",
+        "revision": "0317ffc040cc8f015b6b0ccd182d4517c3fd8724",
+        "sha256": "c847c991310f90324a36de80d7f8167bf7459e8c16c18eba1fa8c46020d3b86a"
+      },
+      "state": "ready",
+      "target_digest": "4dec34aa2024d3b7b2aa232dc0d3b554c715fe9b74f04d4ac919149b8de5b4ed"
     }
   }
 }

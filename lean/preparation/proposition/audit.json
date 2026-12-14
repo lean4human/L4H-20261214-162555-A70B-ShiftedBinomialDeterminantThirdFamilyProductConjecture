@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=x≥1 允许。x=0 时所有 n≥1 都允许。若按 Lean 的总化除法强行代入 (0,0)，空行列式为 1，乘积侧成为 0。",
+      "clause": "parameter-domain",
+      "conclusion": "加入 1≤n 正好排除在原文表面不等式下唯一使 1/n 无定义的 (0,0)。其余原文参数均有对应的 Lean 自然数。",
+      "definitions": "n 是方阵的尺寸。固定 x 后，允许的最小 n 是 max(1,x)。",
+      "dependencies": "需要自然数次序、自然数到有理数的强制转换及非零分母条件。",
+      "hypotheses": "原文写出 “for all non-negative integers x and for all n ≥ x”。n 作为行列式尺寸取整数。定理 12 的尺寸用 n≥1，第三式自身含 1/n。",
+      "nonvacuity": "(0,1)、(1,1) 与 (2,2) 均满足前提，后两对位于 n=x 边界。",
+      "quantifiers": "x 与 n 同时全称量化，随后以 1≤n 和 x≤n 为蕴含前提。自然数类型给出 x≥0。",
+      "scope_and_credit": "冻结 README 第 5 行和 Target 第 25 行给出同一正尺寸域。README 第 55 行公开说明正尺寸口径，原文位置为 Conjecture 13 的公共引导句及 (7.21)。 https://arxiv.org/pdf/2401.08481v1#page=21 https://arxiv.org/pdf/2401.08481v1#page=22 https://github.com/lean4human/L4H-20261214-162555-A70B-ShiftedBinomialDeterminantThirdFamilyProductConjecture/blob/0317ffc040cc8f015b6b0ccd182d4517c3fd8724/README.md#L5 https://github.com/lean4human/L4H-20261214-162555-A70B-ShiftedBinomialDeterminantThirdFamilyProductConjecture/blob/0317ffc040cc8f015b6b0ccd182d4517c3fd8724/lean/targets/proposition/Target.lean#L25",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "lower=0 时空积及 0! 均为 1。lower<0 时在使用 lower.toNat 前已返回 0。具体猜想的 lower=3j+2 始终至少为 2。",
+      "clause": "generalized-binomial",
+      "conclusion": "有理数除法实现源式 (1.2)。保留负上参数对于第二个上参数 −i+3j+δ 尤为必要。",
+      "definitions": "lower 为负取零。lower≥0 时 lower.toNat 还原同一非负整数，range 从 0 到 lower−1。乘积为 upper(upper−1)…(upper−lower+1)，再除以 lower!。",
+      "dependencies": "使用有理数减法、Finset.range、Nat.factorial 和对负下参数的分支。",
+      "hypotheses": "upper 直接从整数转入有理数，保留负值。阶乘始终是正整数。",
+      "nonvacuity": "x=1、n=1 时第二项包含广义二项式 (−1 choose 2)=1，第一项为 0，因而行列式为 1。",
+      "quantifiers": "局部函数接收任意整数 upper 和 lower。行列式每个条目各调用两次。",
+      "scope_and_credit": "冻结定义沿用作者在 (1.2) 采用的广义系数。该页脚注明 Di Francesco 的早期记号约定有别。 https://arxiv.org/pdf/2401.08481v1#page=1 https://arxiv.org/pdf/2401.08481v1#page=20 https://github.com/lean4human/L4H-20261214-162555-A70B-ShiftedBinomialDeterminantThirdFamilyProductConjecture/blob/0317ffc040cc8f015b6b0ccd182d4517c3fd8724/README.md#L32-L40 https://github.com/lean4human/L4H-20261214-162555-A70B-ShiftedBinomialDeterminantThirdFamilyProductConjecture/blob/0317ffc040cc8f015b6b0ccd182d4517c3fd8724/lean/targets/proposition/Target.lean#L4-L9",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "通用定义允许负指数与负上参数。具体元组的 β=x≥0，两个上参数仍可取负值。",
+      "clause": "shifted-determinant",
+      "conclusion": "逐条目与第 20 页 E 的定义一致，因而两个方阵的行列式一致。",
+      "definitions": "Fin n 的值转为整数 row 和 column。Matrix.of 以 i、j 为行列顺序，Matrix.det 在有理数上取行列式。",
+      "dependencies": "使用广义二项式、整数算术、有理数的整数次幂及 Mathlib 的矩阵行列式。",
+      "hypotheses": "第一项乘以底数为 3、指数为 i+β 的幂，二项式上参数为 i+3j+γ。第二个上参数为 −i+3j+δ，两项相加并共有下参数 3j+α。",
+      "nonvacuity": "n=1 时取单一条目。x=0 时两个上参数均为 2，下参数为 2，且首项权重为 1，故 E=2。",
+      "quantifiers": "四个位移由局部定义取任意整数。对给定 n，行 i 和列 j 各遍历 0 至 n−1。",
+      "scope_and_credit": "冻结片段保留第 7 节 E 的列步长、权重和加号。 https://arxiv.org/pdf/2401.08481v1#page=20 https://github.com/lean4human/L4H-20261214-162555-A70B-ShiftedBinomialDeterminantThirdFamilyProductConjecture/blob/0317ffc040cc8f015b6b0ccd182d4517c3fd8724/README.md#L22-L30 https://github.com/lean4human/L4H-20261214-162555-A70B-ShiftedBinomialDeterminantThirdFamilyProductConjecture/blob/0317ffc040cc8f015b6b0ccd182d4517c3fd8724/lean/targets/proposition/Target.lean#L10-L15",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=0 时定义取 1。i=2 时 k=3，a=1/3，三个因子为 1/3、4/3、7/3。",
+      "clause": "rising-factorial",
+      "conclusion": "Γ 的递推给出 Γ(a+k)=Γ(a)(a)_k。正参数下 Γ(a) 与各乘积因子均非零，因此原式的 Γ 比值等于升阶乘的倒数。",
+      "definitions": "Finset.range k 枚举 0 至 k−1。每一项是 a 加上相应的自然数。",
+      "dependencies": "使用 Finset.range 与有理数加法。源式换算依赖正参数上的 Γ 递推。",
+      "hypotheses": "定义本身适用于任意有理数 a。由 Γ 比值推导冻结公式时，i≥2 确保 a=(i−1)/3>0，k=i+1 为正整数。",
+      "nonvacuity": "i=2 的升阶乘为 28/27，可用来独立核对主乘积的第一个因子。",
+      "quantifiers": "局部定义对有理数 a 及任意自然数 k 给出乘积。主乘积中每个 i 对应一个 a 和 k。",
+      "scope_and_credit": "README 第 14 行定义升阶乘并说明 Γ 换算。论文第 2 页给出升阶乘惯例，第 22 页提供被换算的因子。 https://arxiv.org/pdf/2401.08481v1#page=2 https://arxiv.org/pdf/2401.08481v1#page=22 https://github.com/lean4human/L4H-20261214-162555-A70B-ShiftedBinomialDeterminantThirdFamilyProductConjecture/blob/0317ffc040cc8f015b6b0ccd182d4517c3fd8724/README.md#L14 https://github.com/lean4human/L4H-20261214-162555-A70B-ShiftedBinomialDeterminantThirdFamilyProductConjecture/blob/0317ffc040cc8f015b6b0ccd182d4517c3fd8724/lean/targets/proposition/Target.lean#L16-L17",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x=0 或 x=1 时乘积为空，Ξ=1。x=2 时恰有一个乘积项。",
+      "clause": "xi-prefactor",
+      "conclusion": "分子系数 3、分母系数 2 和 (3i−3)! 的平方保持原式，分母非零。",
+      "definitions": "把 Γ(i)、Γ(4i−3)、Γ(4i−2)、Γ(3i−2)、Γ(3i−1) 分别改写为 (i−1)!、(4i−4)!、(4i−3)!、(3i−3)!、(3i−2)!。",
+      "dependencies": "使用 Finset.Icc、Nat.factorial、自然数平方指数及 Γ 的整数阶乘公式。",
+      "hypotheses": "i≥2 时五个 Γ 参数均为正整数，所有阶乘自变量非负。各个自然数减法与普通整数减法的结果一致。",
+      "nonvacuity": "代入 i=2 得 Ξ(2)=3·1!·4!·5!/(2·(3!)²·4!)=5。",
+      "quantifiers": "对每个自然数 x，乘积指标取闭区间 2≤i≤x。",
+      "scope_and_credit": "该因子是三位作者在 Conjecture 13 开头同时为三式定义的 Ξ。 https://arxiv.org/pdf/2401.08481v1#page=22 https://github.com/lean4human/L4H-20261214-162555-A70B-ShiftedBinomialDeterminantThirdFamilyProductConjecture/blob/0317ffc040cc8f015b6b0ccd182d4517c3fd8724/README.md#L45-L46 https://github.com/lean4human/L4H-20261214-162555-A70B-ShiftedBinomialDeterminantThirdFamilyProductConjecture/blob/0317ffc040cc8f015b6b0ccd182d4517c3fd8724/lean/targets/proposition/Target.lean#L18-L23",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x=0 时 3∣0，取 2。余数 1 和 2 均取 1。",
+      "clause": "residue-prefactor",
+      "conclusion": "Lean 分支正好给出 μ₀，分支结果在有理数中用于乘积。",
+      "definitions": "m=0 时整数整除条件 3∣(x−m) 化为 3∣x，值为 2 或 1。",
+      "dependencies": "使用自然数整除、条件表达式和有理数字面量。",
+      "hypotheses": "对 x≥0，整数和自然数中的 3 整除 x 等价。若整数乘数 k 满足 x=3k，则 k≥0。",
+      "nonvacuity": "μ₀(0)=2、μ₀(1)=1、μ₀(2)=1、μ₀(3)=2，且四个 x 都有允许尺寸。",
+      "quantifiers": "原文定义 μₘ(x)，第三式固定 m=0，x 仍遍历允许的自然数。",
+      "scope_and_credit": "冻结 README 给出作者的通用 μₘ。Target 第 24 行实现 (7.21) 用到的 m=0 特化。 https://arxiv.org/pdf/2401.08481v1#page=22 https://github.com/lean4human/L4H-20261214-162555-A70B-ShiftedBinomialDeterminantThirdFamilyProductConjecture/blob/0317ffc040cc8f015b6b0ccd182d4517c3fd8724/README.md#L48-L53 https://github.com/lean4human/L4H-20261214-162555-A70B-ShiftedBinomialDeterminantThirdFamilyProductConjecture/blob/0317ffc040cc8f015b6b0ccd182d4517c3fd8724/lean/targets/proposition/Target.lean#L24",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x=0、1 时符号为正，x=2、3、4 时符号为负。x=1 时第四位为 −1，x=3 时第三位为 −1。",
+      "clause": "third-family-equality",
+      "conclusion": "等式左侧是原文 E 的第三族。右侧的 μ₀(x)/n、Ξ(x) 与符号按原顺序进入完整乘积。",
+      "definitions": "用整数强制转换后依次传入 2、x、2−x、2−3x。用自然数除法 (x+1)/3 实现下取整，作为底数 −1 的自然数指数。",
+      "dependencies": "依赖 E、μ₀、Ξ、主乘积、整数减法以及自然数除法的下取整性质。",
+      "hypotheses": "n≥1 保证有理数分母 n 非零。整数位移允许 x≥3 时第三位为负，并允许所有 x≥1 时第四位为负。",
+      "nonvacuity": "x=n=2 时矩阵为 ((10,−1),(15,−6))，行列式为 −45。右边由 μ₀(2)=1、Ξ(2)=5、符号 −1 和首个乘积项 18 给出同值。",
+      "quantifiers": "在参数域内，每一对 x、n 必须满足该等式。",
+      "scope_and_credit": "对应作者第三式的位移和系数。原文评注把本式与 (7.11)、(7.16)、(7.17)、(7.18) 中的特定行列式相联系。 https://arxiv.org/pdf/2401.08481v1#page=21 https://arxiv.org/pdf/2401.08481v1#page=22 https://github.com/lean4human/L4H-20261214-162555-A70B-ShiftedBinomialDeterminantThirdFamilyProductConjecture/blob/0317ffc040cc8f015b6b0ccd182d4517c3fd8724/README.md#L8-L9 https://github.com/lean4human/L4H-20261214-162555-A70B-ShiftedBinomialDeterminantThirdFamilyProductConjecture/blob/0317ffc040cc8f015b6b0ccd182d4517c3fd8724/lean/targets/proposition/Target.lean#L26-L27",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时返回空积 1。i=2 时整数指数为 −1。i=3 时指数为 0。",
+      "clause": "product-evaluation",
+      "conclusion": "应用 Γ 比值公式并保留 9 和 2^(i−3)，得到每个有理乘积项。非零分母保证逐因子换算及乘积在有理数嵌入实数后保持等式。",
+      "definitions": "Γ(4i+1)=(4i)! 且 Γ(3i)=(3i−1)!。令 a=(i−1)/3，另一个 Γ 参数 (4i+2)/3 恰等于 a+i+1。",
+      "dependencies": "依赖升阶乘、Finset.Icc、Γ 到阶乘的换算和有理数的整数次幂。",
+      "hypotheses": "i≥2 保证升阶乘各项为正、阶乘自变量非负，且自然数差 3i−1 无截断。计算 (i−1)/3 时在有理数中相除。",
+      "nonvacuity": "i=2 时分子为 (1/2)·8!，分母为 9·5!·28/27，商为 18。n=2 时主乘积就是该值。",
+      "quantifiers": "对满足 1≤n 和 x≤n 的每对参数，主乘积遍历 2≤i≤n，两个端点均包含。",
+      "scope_and_credit": "冻结乘积与原文 (7.21) 等价。Theorem 12 的 (7.8) 给出 x=0 的正尺寸特例，其逐项关系可由同一 Γ 递推核对。 https://arxiv.org/pdf/2401.08481v1#page=21 https://arxiv.org/pdf/2401.08481v1#page=22 https://github.com/lean4human/L4H-20261214-162555-A70B-ShiftedBinomialDeterminantThirdFamilyProductConjecture/blob/0317ffc040cc8f015b6b0ccd182d4517c3fd8724/README.md#L10-L11 https://github.com/lean4human/L4H-20261214-162555-A70B-ShiftedBinomialDeterminantThirdFamilyProductConjecture/blob/0317ffc040cc8f015b6b0ccd182d4517c3fd8724/lean/targets/proposition/Target.lean#L28-L31",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "29dcbd254a15d13c265b07ff130901b5a8e006d9de3a875e6b42e790e0d7ff02",
+  "repository": "lean4human/L4H-20261214-162555-A70B-ShiftedBinomialDeterminantThirdFamilyProductConjecture",
+  "reviewer_operation": "site-review-b9JcdbimecwKAkcHDCX6vv6NKcOEWwrpcqEMmGk-qaQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "冻结审查坐标为修订 1、提交 0317ffc040cc8f015b6b0ccd182d4517c3fd8724。本席 review-context.json 与 HTTP 200 的 review-envelope.json 正文相同。管理详情的永久题号、修订号及 publicationUrl 与该坐标一致。冻结 README 中第 1、5 至 14、18、22 至 55 行的题名、陈述、来源、定义及假设与实施请求及管理详情逐字对应。实施请求、管理详情和业务 Target 的 Lean 字节都与冻结 Target 相同，包括末尾换行。固定 Target 的 SHA-256 为 4dec34aa2024d3b7b2aa232dc0d3b554c715fe9b74f04d4ac919149b8de5b4ed。实施请求的中文题名、陈述、来源与假设均与管理详情逐字相同，后者增加中英文的学科元数据。 https://github.com/lean4human/L4H-20261214-162555-A70B-ShiftedBinomialDeterminantThirdFamilyProductConjecture/blob/0317ffc040cc8f015b6b0ccd182d4517c3fd8724/README.md https://github.com/lean4human/L4H-20261214-162555-A70B-ShiftedBinomialDeterminantThirdFamilyProductConjecture/blob/0317ffc040cc8f015b6b0ccd182d4517c3fd8724/lean/targets/proposition/Target.lean\n\n由固定 PDF 直接读得首页版次与日期为 arXiv:2401.08481v1、2024 年 1 月 16 日。实测 PDF 的 SHA-256 为 f1bd33af962b111ecadffa49a910cfe5acb3d95b79b5174c735f8104ef8f4d9b，与两份来源登记一致。第 1 页 (1.2) 和第 2 页 Pochhammer 记号分别给出广义二项式与升阶乘。第 20 页定义 E。第 22 页 Conjecture 13 给出 Ξ、μₘ、共同的量词和三个分别编号的等式。此永久题号覆盖第三个等式 (7.21) 的完整结论。正尺寸口径由冻结 README 第 55 行明确说明。只有 (x,n)=(0,0) 满足表面不等式但使第三式的 1/n 无定义。此项纳入所有其余符合原文不等式的尺寸，包括 x=0、n=1 和 n=x≥1。 https://arxiv.org/pdf/2401.08481v1#page=1 https://arxiv.org/pdf/2401.08481v1#page=2 https://arxiv.org/pdf/2401.08481v1#page=20 https://arxiv.org/pdf/2401.08481v1#page=22\n\n对于 i≥2，Γ 的整数参数经 Γ(r)=(r−1)! 换算。分式中两个以三为分母的 Γ 参数之差为 i+1，且起点为 (i−1)/3>0，所以 Pochhammer 倒数精确保留 Γ 比值。Ξ 的五个阶乘自变量、主乘积的两个阶乘自变量及 (x+1) 除以 3 的自然数除法均与冻结公式逐项一致。每个分母在题域上非零，两个闭区间乘积保留端点及空积约定。有理数到实数的标准嵌入保持该等式。精确有理算术交叉核对了 1≤n≤8 内的 44 对参数，普遍陈述的保真性由上述代数换算给出。 https://arxiv.org/pdf/2401.08481v1#page=22\n\n论文署名、冻结 README、管理详情的 authors 和第一条参考文献的 proposers 都对应 Christoph Koutschan、Christian Krattenthaler、Michael J. Schlosser。来源第一条指向原猜想，第二条指向定理 12 和猜想后的评注。原文评注将第三式对应到 (7.11)、(7.16)、(7.17)、(7.18) 中的若干行列式，定理 12 给这些关系的共同下界为至少 n≥3。其 (7.8) 已直接求得 x=0 且 n≥1 的行列式。具体地，(7.8) 的 i=1 因子为 1，对 i≥2，其因子与 (7.21) 中因子的比为 (i−1)/i，连乘为 1/n。结合 μ₀(0)=2、Ξ(0)=1 和正号，即得该特例。论文第 21 页报告若干固定参数可用 holonomic Ansatz 验证，并指出参数 x 增加计算复杂性。原论文第一版将整族作为猜想提出。固定档案的已证永久题号对应第 33 页 (10.12) 的 G 行列式比例关系，本题随附实施件提供 (7.21) 的冻结命题。结论范围为固定来源与归功的静态复核。 https://arxiv.org/pdf/2401.08481v1#page=1 https://arxiv.org/pdf/2401.08481v1#page=21 https://arxiv.org/pdf/2401.08481v1#page=22 https://arxiv.org/pdf/2401.08481v1#page=33\n\n格式按所给 Ateş 评审及其引用的 Daugherty 猜想 6.2 实际接受样例核对。后者审核回执返回 HTTP 200，随后状态为 submitted，披露回执标记 accepted，规范 JSON 的请求摘要在剔除 agentDisclosure 后与回执一致。本文沿用同一请求结构与独立的披露字段，proposal 仅含 review_scope、双语 reading 和逐字配对的 clauses。每个 reading 语言项只有 motivation、credit、contribution 三个纯文字字段。audit 采用 supported，总论证覆盖来源，逐条采用 matches 并给出量词、定义、假设、结论、边界、非空性、依赖与归功。各证据对均按冻结文件逐字匹配。",
+  "source_digest": "c847c991310f90324a36de80d7f8167bf7459e8c16c18eba1fa8c46020d3b86a",
+  "target_id": "proposition"
+}
