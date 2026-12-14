@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-162555-A70B-ShiftedBinomialDeterminantThirdFamilyProductConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "4dec34aa2024d3b7b2aa232dc0d3b554c715fe9b74f04d4ac919149b8de5b4ed",
+      "source": {
+        "revision": "0317ffc040cc8f015b6b0ccd182d4517c3fd8724",
+        "path": "README.md",
+        "sha256": "c847c991310f90324a36de80d7f8167bf7459e8c16c18eba1fa8c46020d3b86a",
+        "authors": [
+          "Christoph Koutschan",
+          "Christian Krattenthaler",
+          "Michael J. Schlosser"
+        ],
+        "locator": "Section Seven, page twenty-two, the third identity of Conjecture Thirteen. The determinant is defined on page twenty and the binomial coefficient in Section One on page one.",
+        "prior_credit": "Koutschan, Krattenthaler and Schlosser proposed the full identity and proved several special cases in Theorem Twelve. The remark after the conjecture identifies the corresponding determinant relations.\n库特尚、克拉特恩塔勒与施洛瑟提出了整族恒等式，并在定理十二中证明了若干特例。猜想后的评注指出了相应的行列式关系。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove that for every nonnegative integer $x$ and every positive integer $n$ with $n\\ge x$,\n\n$$\nE_{2,x,2-x,2-3x}(n)=\n\\frac{\\mu_0(x)}{n}\\,\\Xi(x)\\,(-1)^{\\lfloor(x+1)/3\\rfloor}\n\\prod_{i=2}^{n}\n\\frac{2^{i-3}(4i)!}{9(3i-1)!\\left(\\frac{i-1}{3}\\right)_{i+1}}.\n$$\n\nHere $(a)_k=\\prod_{h=0}^{k-1}(a+h)$ for $k\\ge 0$. This is the rational form of the authors’ Gamma product, using $\\Gamma(r)=(r-1)!$ for positive integers $r$ and $\\Gamma(a)/\\Gamma(a+k)=1/(a)_k$ for positive $a$ and nonnegative integers $k$.",
+          "title": "Koutschan, Krattenthaler and Schlosser’s conjecture on the third shifted binomial determinant family",
+          "value": "The conjecture gives a single product evaluation for the third family of shifted binomial determinants in Section Seven. It extends the proved evaluations and relations for particular shifts to a shift parameter that ranges over all nonnegative integers."
+        },
+        "zh": {
+          "statement": "证明对每个非负整数 $x$ 和每个满足 $n\\ge x$ 的正整数 $n$，都有\n\n$$\nE_{2,x,2-x,2-3x}(n)=\n\\frac{\\mu_0(x)}{n}\\,\\Xi(x)\\,(-1)^{\\lfloor(x+1)/3\\rfloor}\n\\prod_{i=2}^{n}\n\\frac{2^{i-3}(4i)!}{9(3i-1)!\\left(\\frac{i-1}{3}\\right)_{i+1}}.\n$$\n\n其中 $(a)_k=\\prod_{h=0}^{k-1}(a+h)$，$k\\ge 0$。这是原文伽马函数乘积的有理数形式，使用了对正整数 $r$ 成立的 $\\Gamma(r)=(r-1)!$，以及对正数 $a$ 和非负整数 $k$ 成立的 $\\Gamma(a)/\\Gamma(a+k)=1/(a)_k$。",
+          "title": "库特尚、克拉特恩塔勒与施洛瑟的第三个移位二项式行列式求值猜想",
+          "value": "该猜想给出第七节第三族移位二项式行列式的统一乘积求值，把若干固定移位时已证的求值与关系推广到取遍所有非负整数的移位参数。"
+        }
+      }
+    }
+  }
 }
